@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 # Sandeep Kumar — AI Solutions Professional Portfolio
 
 A fast, modern, and production-grade personal portfolio website for **Sandeep Kumar**, an aspiring AI Solutions Professional specializing in Generative AI, prompt engineering, agentic workflows, Model Context Protocol (MCP), and enterprise workflow automation.
@@ -8,25 +10,26 @@ Designed with an obsidian dark aesthetic (`#0a0a0a`), warm orange accents (`#e86
 
 ## Key Highlights & Features
 
-- **Brand Identity & SK Monogram**: Custom high-resolution vector and raster monogram logo (`assets/logo.svg`, `assets/logo.png`) featuring a crisp white 'S' and warm orange chevron chevron `<` for 'K' beside the brand headline.
+- **Brand Identity & SK Monogram**: Custom high-resolution vector and raster monogram logo (`assets/logo.svg`, `assets/logo.png`) featuring a crisp white 'S' and warm orange chevron `<` for 'K' beside the brand headline.
 - **Interactive 3D Robot Hero**: Cinematic Spline 3D robot scene anchored at natural eye-level beside the headline, life-sized proportions with smooth `0.6s cubic-bezier` scaling transitions, ambient chest/shoulder backlight aura, interactive typewriter terminal box (`• sandeep@ai:~$ [typewriter] ▌`), and seamless obsidian floor alpha blending.
 - **Responsive Dual Hero CTA Buttons**: Side-by-side **"View Projects &rarr;"** (warm orange glow) and **"Get in Touch"** (dark glass border) buttons with strict single-row horizontal fidelity across both desktop and compact mobile viewports.
+- **Interactive Profile & Detail Modals**: Narrative bio card with an expandable **About Profile Modal** (3D isometric AI stage, 5-category interactive accordion with brand-colored tool logos, and quick-connect cards) plus 3 dedicated modals for **Location** (New Delhi cityscape), **AI Focus** (12 brand-colored AI tool tiles, capabilities, and integrations), and **Academic Profile** (degrees & certifications)—all harmonized in obsidian and warm orange across Dark & Light modes.
 - **Universal Dual Theme System**: Comprehensive **Dark Mode** (`#0a0a0a` / `#141414`) and **Light Mode** (`#f8fafc` / `#ffffff`) with instant anti-flicker `<head>` loader, persistent `localStorage` synchronization, and a header Sun/Moon toggle.
-- **Skills & Toolkit Matrix**: Curated 2x2 category grid (AI Tools, Automation, Content, Business) with developer tech tags, glowing status dots, and a responsive symmetrical 2-column layout on mobile screens.
+- **Skills & Toolkit Matrix**: Curated 2x2 category grid (**AI Tools**, **Automation**, **RAG & Knowledge**, **AI Capabilities**) with developer tech tags, glowing status dots, and a responsive symmetrical 2-column layout on mobile screens.
 - **6 Featured Real-World AI Projects**:
-  1. **LedgerAdvance — Finance Dashboard**: Centralized market analytics workstation integrating Alpha Vantage, Twelve Data, and Tavily with Netlify Functions, personal budget surplus planning, 5-tab screenshot gallery, and local 222MB demonstration video streaming with HTTP 206 byte-range seeking.
-  2. **Customer Complaint Management Automation (n8n)**: Omnichannel support automation leveraging AI extraction, IF/Switch department routing, Google Sheets logging, automated customer confirmations, 3-tab screenshot gallery, and Google Drive walkthrough demo video streaming via native video popup player. Official GitHub: [`Sandeep600-ai/customer-complaint-management-automation`](https://github.com/Sandeep600-ai/customer-complaint-management-automation).
-  3. **Custom MCP Server**: Production Model Context Protocol server built with n8n bridging Claude to Gmail, Google Calendar, Tavily, and external HTTP APIs, 3-tab screenshot gallery, and Google Drive walkthrough demo video streaming via native video popup player. Official GitHub: [`Sandeep600-ai/custom-mcp-server`](https://github.com/Sandeep600-ai/custom-mcp-server).
-  4. **Custom RAG System**: Retrieval-Augmented Generation pipeline using n8n, OpenAI Embeddings, and Pinecone vector database for secure, hallucination-free document QA.
-  5. **Excitel Customer Support Chatbot**: Botpress Studio conversational broadband assistant for plan inquiries, billing, and connectivity troubleshooting.
-  6. **AI Interview Scheduling Agent**: Real-time voice agent powered by Vapi, OpenAI GPT-4.1, and ElevenLabs (Emma) with bidirectional Google Calendar booking.
-- **Interactive Project Details Modal & Multi-Tab Galleries**: Deep-dive modal presenting verified business problems, solution overviews, 6-stage workflow pipelines, multi-tab high-resolution interface galleries (LedgerAdvance 5 tabs, Complaint Automation 3 tabs, Custom MCP Server 3 tabs), business & industry use cases, key benefits, and implementation contributions.
-- **Native Video Popup Player (`#projectVideoPopupModal`)**: Custom responsive video dialog styled in obsidian dark (`#0a0a0a` / `#141414`) and warm orange (`#e8622a`) design tokens. Streams high-definition Google Drive demo walkthroughs seamlessly inside the website without external redirects or downloading video files into the local repository. Includes interactive video stage with glowing play button, auto-unloading on close, and backdrop dismissal.
+  1. **LedgerAdvance — Finance Dashboard**: Centralized market analytics workstation integrating Alpha Vantage, Twelve Data, and Tavily with Netlify Functions, personal budget surplus planning, 3-tab screenshot gallery (`Market Overview`, `Multi-Ticker Compare`, `Wealth & Budget`), and `/api/video` Google Drive walkthrough streaming. Official GitHub: [`Sandeep600-ai/LedgerAdvance`](https://github.com/Sandeep600-ai/LedgerAdvance).
+  2. **Customer Complaint Management Automation (n8n)**: Omnichannel support automation leveraging AI extraction, IF/Switch department routing, Google Sheets logging, automated customer confirmations, 3-tab screenshot gallery, and `/api/video` walkthrough demo streaming. Official GitHub: [`Sandeep600-ai/customer-complaint-management-automation`](https://github.com/Sandeep600-ai/customer-complaint-management-automation).
+  3. **Custom MCP Server**: Production Model Context Protocol server built with n8n bridging Claude to Gmail, Google Calendar, Tavily, and external HTTP APIs, 3-tab screenshot gallery, and `/api/video` walkthrough demo streaming. Official GitHub: [`Sandeep600-ai/custom-mcp-server`](https://github.com/Sandeep600-ai/custom-mcp-server).
+  4. **Custom RAG System**: Retrieval-Augmented Generation pipeline using n8n, OpenAI Embeddings, Pinecone, and Supabase vector stores for secure, hallucination-free document QA, featuring a 3-tab n8n canvas gallery and `/api/video` walkthrough streaming.
+  5. **Excitel Customer Support Chatbot**: Botpress Studio conversational broadband assistant for plan inquiries, billing, and connectivity troubleshooting, featuring a 2-tab Botpress Cloud & Studio gallery and `/api/video` walkthrough streaming.
+  6. **AI Interview Scheduling Agent**: Real-time voice agent powered by Vapi, OpenAI, and ElevenLabs with bidirectional Google Calendar booking, featuring a 2-tab Vapi & Calendar tool gallery and `/api/video` walkthrough streaming. Official GitHub: [`Sandeep600-ai/ai-interview-scheduling-agent`](https://github.com/Sandeep600-ai/ai-interview-scheduling-agent).
+- **Interactive Project Details Modal & Multi-Tab Galleries**: Deep-dive modal presenting verified business problems, solution overviews, high-contrast workflow pipelines, multi-tab high-resolution interface galleries with dynamic authentic headings, business & industry use cases, key benefits, and implementation contributions.
+- **Native HTML5 Video Streaming Proxy & Theatre View (`/api/video` + `#projectVideoPopupModal`)**: All 6 project walkthrough videos remain hosted on Google Drive (zero local video bloat) and stream on-the-fly via an HTTP 206 byte-range proxy (`/api/video?id=...`) directly into native HTML5 `<video controls playsinline>` players across desktop and mobile, with an optional Theatre View cinema modal.
 - **Ultra-Crisp Visual Assets**: Dedicated 16:9 widescreen high-definition visual assets (`assets/projects/`) optimized for high-DPI, Retina, and 4K displays.
 - **Job Market Command Center (`/jobs`)**: Standalone private AI job search dashboard protected behind authentication (private tool for owner; not accessible by the public), featuring 45 verified roles across LinkedIn, Indeed, and Naukri with AI profile match scoring.
-- **AI Pulse Live News Radar**: Real-time AI news feed with strict 50/50 symmetrical card grid, content sanitizer (strips raw markdown tables and login fragments), medium-level perimeter edge glow, natural brand accent action buttons, 5 category filter pills (All, AI Tools, Automation, LLMs, Business Tech), dynamic feed pool cycling on manual refresh, 30-minute client caching, and live Tavily Search API integration.
-- **Navigation & Accessibility**: Sticky glassmorphic header with compact **"Let's Talk &rarr;"** CTA, 860px adaptive responsive breakpoint, floating 7-dot left section indicator, and persistent vertical social sidebar.
-- **Vercel Serverless Architecture**: Production serverless endpoints (`/api/news.js`, `/api/jobs.js`, `/api/status.js`) reading environment variables (`TAVILY_API_KEY`, `APIFY_TOKEN`) with zero hardcoded credentials and automatic cache fallback.
+- **AI Pulse Live News Radar**: Real-time AI news feed with strict 50/50 symmetrical card grid, content sanitizer (strips raw markdown tables and login fragments), subtle orange left accent and hover outline glow, compact outline-to-fill action buttons, 5 category filter pills (All, AI Tools, Automation, LLMs, Business Tech), dynamic feed pool cycling on manual refresh, 30-minute client caching, and live Tavily Search API integration.
+- **Navigation & Accessibility**: Sticky glassmorphic header with compact **"Let's Talk"** CTA, 860px adaptive responsive breakpoint, floating 7-dot left section indicator, and persistent vertical social sidebar.
+- **Vercel Serverless Architecture**: Production serverless endpoints (`/api/news.js`, `/api/jobs.js`, `/api/status.js`, `/api/video.js`) reading environment variables (`TAVILY_API_KEY`, `APIFY_TOKEN`) with zero hardcoded credentials and automatic cache fallback.
 
 ---
 
@@ -42,12 +45,13 @@ Portfolio-website/
 ├── assets/                             # Static visual assets
 │   ├── logo.png                        # High-resolution transparent SK monogram logo
 │   ├── logo.svg                        # Vector SVG SK monogram logo
+│   ├── new-delhi-cityscape.jpg         # Aerial India Gate / Rajpath photo for Location modal
 │   └── projects/                       # High-definition 16:9 project preview graphics & galleries
 │       ├── complaint-automation/       # Customer Complaint Automation gallery assets
 │       ├── custom-rag/                 # Custom RAG System workflow & vector store assets
 │       ├── excitel-chatbot/            # Excitel Botpress Cloud & Studio simulation assets
 │       ├── interview-agent/            # Vapi Voice Assistant & Google Calendar tool assets
-│       ├── ledger-advance/             # LedgerAdvance dashboard gallery & video demo
+│       ├── ledger-advance/             # LedgerAdvance dashboard gallery assets
 │       ├── mcp-server/                 # Custom MCP Server workflow & connector assets
 │       ├── complaint-automation.png
 │       ├── custom-rag.png
@@ -120,7 +124,7 @@ The repository is pre-configured for one-click deployment on **Vercel**:
 4. Click **Deploy**. Vercel will automatically serve:
    * Static assets and HTML via Global CDN.
    * `/jobs` via clean rewrites in `vercel.json`.
-   * `/api/news` and `/api/jobs` via Serverless Functions.
+   * `/api/news`, `/api/jobs`, `/api/status`, and `/api/video` via Serverless Functions.
 
 ---
 
@@ -132,10 +136,26 @@ The repository is pre-configured for one-click deployment on **Vercel**:
 
 ---
 
-## Contact & Connect
+## Let's Connect
 
-* **Portfolio Owner**: Sandeep Kumar
-* **Location**: New Delhi, India
-* **Email**: [sndp5432@gmail.com](mailto:sndp5432@gmail.com)
-* **GitHub**: [github.com/Sandeep600-ai](https://github.com/Sandeep600-ai)
-* **LinkedIn**: [linkedin.com/in/sandeep601](https://www.linkedin.com/in/sandeep601)
+Interested in collaborating on **Generative AI**, **Workflow Automation**, or **AI Solutions**? Feel free to reach out directly.
+
+<p align="left">
+  <a href="mailto:sndp5432@gmail.com">
+    <img src="https://img.shields.io/badge/Email-sndp5432%40gmail.com-e8622a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Sandeep Kumar" />
+  </a>
+  <a href="https://www.linkedin.com/in/sandeep601" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-sandeep601-141414?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://github.com/Sandeep600-ai" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-Sandeep600--ai-141414?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+</p>
+
+<br>
+
+<p align="center">
+  <strong>Sandeep Kumar</strong> &mdash; <em>Turning Ideas into AI Solutions.</em><br>
+  <sub>New Delhi, India &bull; &copy; 2026 Sandeep Kumar. All rights reserved.</sub><br><br>
+  <a href="#top"><sub>&uarr; Back to top</sub></a>
+</p>
