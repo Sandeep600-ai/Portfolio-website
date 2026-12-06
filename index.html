@@ -10490,12 +10490,14 @@
       }, { passive: true });
       handleHeaderScrollAndSpy();
 
-      // Smooth Hero 3D Robot entrance transition once Spline scene is ready
+      // Smooth Hero 3D Robot entrance transition once Spline scene is actually loaded
       const heroSplineViewer = document.querySelector('#heroVisualSlot spline-viewer');
       if (heroSplineViewer) {
         const revealRobot = () => heroSplineViewer.classList.add('spline-ready');
         heroSplineViewer.addEventListener('load', revealRobot, { once: true });
-        setTimeout(revealRobot, 900);
+        heroSplineViewer.addEventListener('load-complete', revealRobot, { once: true });
+        // Safety fallback only if CDN is very slow; prevents premature fade on empty canvas
+        setTimeout(revealRobot, 4500);
       }
 
       // 3. Scroll Reveal Animations (Intersection Observer)
