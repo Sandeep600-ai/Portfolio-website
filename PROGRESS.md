@@ -141,6 +141,7 @@ Dev server operational on-demand.
 
 | Date / Timestamp | Action | Status | Notes |
 | :--- | :--- | :--- | :--- |
+| 2026-12-06 13:35 | Global Scroll & Card Rendering Performance Optimization | Done | Replaced double `overflow-x: hidden` with `overflow-x: clip` on `body`; scoped `.fade-up:not(.in-view)` to release `will-change` after reveal; throttled scroll-spy with `requestAnimationFrame`; promoted `.site-header` to its own GPU layer; paused off-screen Hero `<spline-viewer>` WebGL rendering when scrolled past |
 | 2026-11-24 17:00 | Complete 6-Project Showcase Upgrade & Lightweight In-Place Video Playback | Done | Upgraded Custom RAG System, Excitel Chatbot, and Interview Agent with 3-tab screenshot galleries, Google Drive video streaming, Notion metadata, and proper CTAs; implemented lightweight in-place player with -56px Google Drive brand mask, hover controls, and automatic audio cleanup |
 | 2026-11-23 16:15 | LedgerAdvance Mobile Video Playback & Professional Card Layout Fix | Done | Fixed HTTP 206 suffix range parser & HEAD method for mobile video playback; added webkit-playsinline & direct src on video; removed legacy card padding for edge-to-edge 16:9 thumbnail and balanced dual CTAs on mobile view |
 | 2026-11-22 14:35 | LedgerAdvance Finance Dashboard Enhancement | Done | Integrated 222MB demo video with partial content streaming, 5-tab screenshot gallery, GitHub repo links, Notion metadata, fixed card formatting and dual action CTAs with full Dark/Light theme support |

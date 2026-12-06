@@ -1368,7 +1368,6 @@
       scroll-behavior: smooth;
       scroll-padding-top: 5rem;
       color-scheme: dark;
-      overflow-x: hidden;
       width: 100%;
       max-width: 100vw;
     }
@@ -1381,7 +1380,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       max-width: 100vw;
       position: relative;
@@ -1480,9 +1479,9 @@
       width: 100%;
       z-index: 100;
       padding: 0.95rem 0;
-      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
       opacity: 1;
-      transform: translateY(0);
+      transform: translateZ(0);
       pointer-events: auto;
       background: rgba(10, 10, 10, 0.78);
       backdrop-filter: blur(16px);
@@ -6566,7 +6565,7 @@
     /* ==========================================================================
        ENTRANCE & SCROLL ANIMATIONS
        ========================================================================== */
-    .fade-up {
+    .fade-up:not(.in-view) {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -6575,7 +6574,7 @@
 
     .fade-up.in-view {
       opacity: 1;
-      transform: translateY(0);
+      will-change: auto;
     }
 
     /* ==========================================================================
@@ -10398,8 +10397,13 @@
       const siteHeader = document.getElementById('siteHeader');
       const navItemLinks = document.querySelectorAll('.nav-links .nav-link');
       const spySections = document.querySelectorAll('section[id]');
+      const dotNavItems = document.querySelectorAll('.floating-dot-nav .dot-nav-item');
+      const heroScrollIndicator = document.getElementById('heroScrollIndicator');
+      const floatingBackToTopBtn = document.getElementById('floatingBackToTopBtn');
+      let scrollTicking = false;
 
       function handleHeaderScrollAndSpy() {
+        scrollTicking = false;
         const scrollY = window.scrollY;
 
         // Enhance header appearance when scrolled
@@ -10412,7 +10416,6 @@
         }
 
         // Hero Scroll Down Indicator: fade out on scroll
-        const heroScrollIndicator = document.getElementById('heroScrollIndicator');
         if (heroScrollIndicator) {
           if (scrollY > 50) {
             heroScrollIndicator.classList.add('scrolled-out');
@@ -10422,7 +10425,6 @@
         }
 
         // Floating Back to Top Button: appear after 400px
-        const floatingBackToTopBtn = document.getElementById('floatingBackToTopBtn');
         if (floatingBackToTopBtn) {
           if (scrollY > 400) {
             floatingBackToTopBtn.classList.add('visible');
@@ -10458,7 +10460,6 @@
         });
 
         // Sync floating dot navigation (Option A - Left Side)
-        const dotNavItems = document.querySelectorAll('.floating-dot-nav .dot-nav-item');
         dotNavItems.forEach(dot => {
           const sec = dot.getAttribute('data-section');
           if (sec === currentSectionId || (!currentSectionId && sec === 'hero')) {
@@ -10469,8 +10470,25 @@
         });
       }
 
-      window.addEventListener('scroll', handleHeaderScrollAndSpy, { passive: true });
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(handleHeaderScrollAndSpy);
+        }
+      }, { passive: true });
       handleHeaderScrollAndSpy();
+
+      // Pause off-screen Hero 3D WebGL canvas while scrolled down for 60fps card scrolling
+      const heroSectionEl = document.getElementById('hero');
+      const heroSplineViewer = document.querySelector('#heroVisualSlot spline-viewer');
+      if (heroSectionEl && heroSplineViewer && 'IntersectionObserver' in window) {
+        const splineObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            heroSplineViewer.style.visibility = entry.isIntersecting ? 'visible' : 'hidden';
+          });
+        }, { rootMargin: '150px 0px' });
+        splineObserver.observe(heroSectionEl);
+      }
 
       // 3. Scroll Reveal Animations (Intersection Observer)
       const fadeElements = document.querySelectorAll('.fade-up:not(.in-view)');
@@ -10483,8 +10501,8 @@
             }
           });
         }, {
-          rootMargin: '0px 0px -40px 0px',
-          threshold: 0.1
+          rootMargin: '0px 0px 60px 0px',
+          threshold: 0.05
         });
 
         fadeElements.forEach(el => fadeObserver.observe(el));
