@@ -979,9 +979,20 @@ Sandeep Kumar is an aspiring AI solutions professional exploring Generative AI, 
     - **Project Workflow Color Contrast Refinement (All 6 Projects)**: Updated `.project-modal-workflow-box` and `.workflow-arrow` in `index.html` so all 6 project modals display crisp primary text (`#f5f5f5` dark / `#0f172a` light) for workflow step names with warm orange (`var(--accent)`) `→` arrow connectors, replacing the low-contrast all-orange text while preserving the exact inline left-to-right format.
     - **Private Job Market Card Surface & Atmosphere Enhancement**: Added background-only ambient contour wave (`.private-jobs-bg-wave`), faint top-right lock watermark (`.private-jobs-lock-watermark`), and warm orange hover border & glow to `.private-jobs-card` across Dark and Light themes while preserving 100% of internal copy, layout, and PIN `9999` modal untouched.
     - **AI Pulse Cards & CTA Button Refinement**: Refined `.pulse-news-card` (removed heavy resting neon glow in favor of clean obsidian/white surface + subtle 3px orange left bar + hover outline glow) and resized `.btn-read-news` to compact outline-to-fill proportions (`0.32rem 0.78rem`, `0.72rem` font) matching `.btn-project` across both Dark and Light themes.
+  - **Completed in Session (2026-12-06)**:
+    - **Global 60fps Scroll & Card Rendering Performance Optimization**:
+      - Replaced double `overflow-x: hidden` on `html` & `body` with `overflow-x: clip` on `body` only to restore native compositor scrolling across all sections and cards.
+      - Scoped `.fade-up:not(.in-view)` so `will-change: auto` is restored after `.in-view` completes (freeing GPU texture memory across 20+ cards) and preventing reveal transitions from conflicting with card hover transforms; tuned `fadeObserver` (`rootMargin: '0px 0px 60px 0px'`, `threshold: 0.05`).
+      - Throttled `handleHeaderScrollAndSpy` with `requestAnimationFrame` and cached DOM queries (`dotNavItems`, `heroScrollIndicator`, `floatingBackToTopBtn`).
+      - Removed `backdrop-filter` from `.site-header`'s `transition` list and promoted `.site-header` to its own GPU layer (`transform: translateZ(0)`).
+    - **Hero Section Typography, Robot Transition & Typewriter Fixes**:
+      - Switched Google Fonts `DM Sans` from `display=swap`/`optional` to `display=block` so first-time visitors on live URLs (Vercel) see the exact same `DM Sans` Hero layout as refreshed visitors with zero font-swap jump.
+      - Added smooth entrance transition (`opacity` + `translateY(16px) scale(0.97)` → `1` on `load` with `900ms` fallback) and subtle hover scale (`1.02`) to `<spline-viewer>`.
+      - Stabilized `.hero-terminal-pill` with `min-width: min(455px, 100%)` and ensured the 4-phrase `typeWriter()` loop runs unconditionally regardless of OS `prefers-reduced-motion` setting.
+    - **Cross-Device Verification**: Verified live on `http://localhost:3000/` via Chrome DevTools across Desktop (`1440x900`) and Mobile (`390x844`) with active 4-phrase typewriter cycling, smooth card reveals, working project modal, and zero horizontal overflow.
+    - **Dev Server Cleanup**: Stopped background local server cleanly per On-Demand Local Dev Server Policy.
 - **Starting Point for Next Session**:
-  - Codebase is 100% clean, verified, and hardened with 0 errors/warnings across HTML, CSS, and JS.
-  - All 6 projects (LedgerAdvance, Customer Complaint Automation, Custom MCP Server, Custom RAG System, Excitel Customer Support Chatbot, AI Interview Scheduling Agent) are fully upgraded with authentic demonstration videos streamed via `/api/video` HTTP 206 proxy from Google Drive, interactive multi-tab screenshot galleries, verified Notion metadata, and high-contrast Project Workflow boxes.
-  - 2026-11-25 UI/UX polish pass complete: Skills & Tools cards updated to 4 new categories, LedgerAdvance migrated off local 222MB MP4 to Google Drive streaming with 3 fresh screenshots, Contact heading updated to `"Let's work"` with orange hover/focus glow on `.contact-form-card`, Private Job Market card enriched with atmospheric wave & lock watermark, and AI Pulse cards/CTAs refined to clean surfaces with compact outline-to-fill buttons across Dark and Light themes.
-  - Dev server stopped cleanly per On-Demand Local Dev Server Policy; ready to resume tomorrow from this exact state.
+  - Codebase is 100% clean, verified across Desktop (`1440x900`) and Mobile (`390x844`), and ready for production deployment on Vercel.
+  - All 6 projects, Job Market (`/jobs`), AI Pulse, Contact, and Hero 3D + typewriter + 60fps card scrolling are complete and verified.
+  - Dev server stopped cleanly per On-Demand Local Dev Server Policy.
 

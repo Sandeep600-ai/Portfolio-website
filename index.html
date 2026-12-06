@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=block"
     rel="stylesheet">
 
   <!-- Spline 3D Viewer Runtime -->
@@ -1912,6 +1912,7 @@
       margin-bottom: 1.45rem;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
       max-width: 100%;
+      min-width: min(455px, 100%);
       overflow-x: hidden;
       white-space: nowrap;
     }
@@ -2049,7 +2050,18 @@
       background: transparent !important;
       outline: none;
       pointer-events: auto;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .spline-scene-wrapper spline-viewer.spline-ready {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-visual-slot:hover .spline-scene-wrapper spline-viewer.spline-ready {
+      transform: scale(1.02);
     }
 
     /* Hero CTA Actions (Matching Reference Image: View Projects → & Get in Touch) */
@@ -10349,7 +10361,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-      // 1. Tagline Typewriter Animation
+      // 1. Tagline Typewriter Animation (Original 4-phrase cycling)
       const typewriterElement = document.getElementById('typewriterText');
       const phrases = [
         "Turning Ideas into AI Solutions.",
@@ -10387,10 +10399,10 @@
         setTimeout(typeWriter, typeSpeed);
       }
 
-      // Check for prefers-reduced-motion
+      // Check for prefers-reduced-motion (for scroll reveal below; typewriter always runs as requested)
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReducedMotion && typewriterElement) {
-        setTimeout(typeWriter, 2200);
+      if (typewriterElement) {
+        setTimeout(typeWriter, 1200);
       }
 
       // 2. Sticky Header Scroll Effect & Active Section Scroll-Spy
@@ -10478,16 +10490,12 @@
       }, { passive: true });
       handleHeaderScrollAndSpy();
 
-      // Pause off-screen Hero 3D WebGL canvas while scrolled down for 60fps card scrolling
-      const heroSectionEl = document.getElementById('hero');
+      // Smooth Hero 3D Robot entrance transition once Spline scene is ready
       const heroSplineViewer = document.querySelector('#heroVisualSlot spline-viewer');
-      if (heroSectionEl && heroSplineViewer && 'IntersectionObserver' in window) {
-        const splineObserver = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            heroSplineViewer.style.visibility = entry.isIntersecting ? 'visible' : 'hidden';
-          });
-        }, { rootMargin: '150px 0px' });
-        splineObserver.observe(heroSectionEl);
+      if (heroSplineViewer) {
+        const revealRobot = () => heroSplineViewer.classList.add('spline-ready');
+        heroSplineViewer.addEventListener('load', revealRobot, { once: true });
+        setTimeout(revealRobot, 900);
       }
 
       // 3. Scroll Reveal Animations (Intersection Observer)

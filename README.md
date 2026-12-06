@@ -28,7 +28,7 @@ Designed with an obsidian dark aesthetic (`#0a0a0a`), warm orange accents (`#e86
 - **Ultra-Crisp Visual Assets**: Dedicated 16:9 widescreen high-definition visual assets (`assets/projects/`) optimized for high-DPI, Retina, and 4K displays.
 - **Job Market Command Center (`/jobs`)**: Standalone private AI job search dashboard protected behind authentication (private tool for owner; not accessible by the public), featuring 45 verified roles across LinkedIn, Indeed, and Naukri with AI profile match scoring.
 - **AI Pulse Live News Radar**: Real-time AI news feed with strict 50/50 symmetrical card grid, content sanitizer (strips raw markdown tables and login fragments), subtle orange left accent and hover outline glow, compact outline-to-fill action buttons, 5 category filter pills (All, AI Tools, Automation, LLMs, Business Tech), dynamic feed pool cycling on manual refresh, 30-minute client caching, and live Tavily Search API integration.
-- **Navigation & Accessibility**: Sticky glassmorphic header with compact **"Let's Talk"** CTA, 860px adaptive responsive breakpoint, floating 7-dot left section indicator, persistent vertical social sidebar, and 60fps scroll performance (`overflow-x: clip`, `requestAnimationFrame` scroll-spy, scoped `will-change` card reveals, and off-screen 3D WebGL pausing).
+- **Navigation & Accessibility**: Sticky glassmorphic header with compact **"Let's Talk"** CTA, 860px adaptive responsive breakpoint, floating 7-dot left section indicator, persistent vertical social sidebar, and 60fps scroll performance (`overflow-x: clip`, `requestAnimationFrame` scroll-spy, and scoped `will-change` card reveals).
 - **Vercel Serverless Architecture**: Production serverless endpoints (`/api/news.js`, `/api/jobs.js`, `/api/status.js`, `/api/video.js`) reading environment variables (`TAVILY_API_KEY`, `APIFY_TOKEN`) with zero hardcoded credentials and automatic cache fallback.
 
 ---
@@ -140,19 +140,21 @@ The repository is pre-configured for one-click deployment on **Vercel**:
 
 Interested in collaborating on **Generative AI**, **Workflow Automation**, or **AI Solutions**? Feel free to reach out directly.
 
-<p align="left">
+<p align="center">
   <a href="mailto:sndp5432@gmail.com">
     <img src="https://img.shields.io/badge/Email-sndp5432%40gmail.com-e8622a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Sandeep Kumar" />
   </a>
+  &nbsp;
   <a href="https://www.linkedin.com/in/sandeep601" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-sandeep601-141414?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-sandeep601-e8622a?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
+  &nbsp;
   <a href="https://github.com/Sandeep600-ai" target="_blank">
     <img src="https://img.shields.io/badge/GitHub-Sandeep600--ai-141414?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
 </p>
 
-<br>
+---
 
 <p align="center">
   <strong>Sandeep Kumar</strong> &mdash; <em>Turning Ideas into AI Solutions.</em><br>
