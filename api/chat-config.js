@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const configUrl = (process.env.BOTPRESS_CONFIG_URL || '').trim();
+  const configUrl = (process.env.BOTPRESS_CONFIG_URL || '').trim().replace(/^["']|["']$/g, '');
   if (!configUrl) {
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
