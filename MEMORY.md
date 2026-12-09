@@ -996,8 +996,9 @@ Sandeep Kumar is an aspiring AI solutions professional exploring Generative AI, 
       - Stored `BOTPRESS_CONFIG_URL` strictly in `.env` (gitignored) and added placeholder in `.env.example`, ensuring zero Botpress config URLs or IDs appear in `index.html` or GitHub.
       - Created `api/chat-config.js` (Vercel Serverless Function) and `/api/chat-config` route in `server.js` with `User-Agent` header and host allowlist (`files.bpcontent.cloud`, `cdn.botpress.cloud`) to proxy the Botpress init script cleanly.
       - Added themed bottom-right `#aivioChatToggle` launcher (`#141414` / `#e8622a` with Light Mode support and `"Ask Aivio"` hover tooltip) and shifted `#floatingBackToTopBtn` above it (`bottom: 6.25rem` desktop / `5rem` mobile) to prevent overlap.
-      - Injected scoped Shadow DOM styles into `#fab-root.shadowRoot` (`styleBotpressShadowDom()`) to hide Botpress's default `.bpFabContainer` while keeping `.bpWebchat` visible and properly positioned on desktop and mobile.
-      - Verified live by user on `http://localhost:3000/` and stopped local dev server cleanly.
+      - Injected scoped Shadow DOM styles into `#fab-root.shadowRoot` (`styleBotpressShadowDom()`) to hide Botpress's default `.bpFabContainer` while keeping `.bpWebchat` visible and properly positioned on desktop and mobile (including mobile `top: 4.5rem`, `bottom: 4.85rem`, `max-height: calc(100dvh - 9.35rem)` so the header & Restart Conversation button stay fully visible).
+      - Cleaned up 10 unused React/TypeScript scaffolding files (`src/`, `components/`, `lib/`, `types/`, `tsconfig.json`) with zero references in the zero-build portfolio, and removed `tsconfig.json` from `README.md`.
+      - Verified live on `http://localhost:3000/` via Chrome DevTools across Desktop (`1440x900`) and Mobile (`390x844`) with 0 console errors, HTTP 200 on `/api/chat-config` & `/api/news`, working modals, 4-phrase typewriter, and zero horizontal overflow; stopped local dev server cleanly.
 - **Starting Point for Next Session**:
   - Codebase is 100% clean, verified across Desktop (`1440x900`) and Mobile (`390x844`), and ready for production deployment on Vercel.
   - All 6 projects, Job Market (`/jobs`), AI Pulse, Contact, and Hero 3D + typewriter + 60fps card scrolling are complete and verified.

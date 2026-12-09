@@ -79,7 +79,6 @@ Portfolio-website/
 ├── PROGRESS.md                         # Live project progress ledger & activity history
 ├── README.md                           # Comprehensive documentation (this file)
 ├── server.js                           # Local Node.js development server
-├── tsconfig.json                       # TypeScript configuration
 └── vercel.json                         # Vercel deployment rewrites & caching rules
 ```
 
