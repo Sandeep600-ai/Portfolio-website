@@ -6510,10 +6510,10 @@
       color: var(--accent);
     }
 
-    /* Floating Back To Top Button */
+    /* Floating Back To Top Button (Positioned cleanly above Aivio Chat button) */
     .back-to-top-btn {
       position: fixed;
-      bottom: 2rem;
+      bottom: 6.25rem;
       right: 2rem;
       width: 44px;
       height: 44px;
@@ -7044,10 +7044,21 @@
       }
 
       .back-to-top-btn {
-        bottom: 1.25rem;
+        bottom: 5rem;
         right: 1.25rem;
         width: 40px;
         height: 40px;
+      }
+
+      .aivio-chat-btn {
+        bottom: 1.25rem;
+        right: 1.25rem;
+        width: 48px;
+        height: 48px;
+      }
+
+      .aivio-chat-tooltip {
+        display: none;
       }
 
       .footer-inner {
@@ -10355,6 +10366,145 @@
     </svg>
   </button>
 
+  <!-- Aivio Portfolio Assistant Floating Chat Launcher -->
+  <button type="button" class="aivio-chat-btn" id="aivioChatToggle" aria-label="Open Aivio Portfolio Assistant" aria-expanded="false">
+    <span class="aivio-chat-tooltip" aria-hidden="true">Ask Aivio</span>
+    <span class="aivio-chat-dot" aria-hidden="true"></span>
+    <svg class="aivio-icon-chat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+      <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <svg class="aivio-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+
+  <style>
+    /* Aivio Portfolio Assistant Floating Button (Matches Obsidian & Warm Orange Theme) */
+    .aivio-chat-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #141414;
+      color: #f5f5f5;
+      border: 1px solid rgba(232, 98, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 98;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(232, 98, 42, 0.24);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+
+    .aivio-chat-btn:hover,
+    .aivio-chat-btn:focus-visible {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(232, 98, 42, 0.48);
+      outline: none;
+    }
+
+    .aivio-chat-btn.is-open {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .aivio-chat-btn .aivio-icon-close {
+      display: none;
+    }
+
+    .aivio-chat-btn.is-open .aivio-icon-chat {
+      display: none;
+    }
+
+    .aivio-chat-btn.is-open .aivio-icon-close {
+      display: block;
+    }
+
+    .aivio-chat-btn.is-open .aivio-chat-dot {
+      display: none;
+    }
+
+    .aivio-chat-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #141414;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      pointer-events: none;
+    }
+
+    .aivio-chat-tooltip {
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: #141414;
+      color: #f5f5f5;
+      border: 1px solid rgba(232, 98, 42, 0.35);
+      padding: 0.38rem 0.78rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .aivio-chat-btn:hover .aivio-chat-tooltip,
+    .aivio-chat-btn:focus-visible .aivio-chat-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    [data-theme="light"] .aivio-chat-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(232, 98, 42, 0.45);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 0 14px rgba(232, 98, 42, 0.16);
+    }
+
+    [data-theme="light"] .aivio-chat-btn:hover,
+    [data-theme="light"] .aivio-chat-btn:focus-visible,
+    [data-theme="light"] .aivio-chat-btn.is-open {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .aivio-chat-dot {
+      border-color: #ffffff;
+    }
+
+    [data-theme="light"] .aivio-chat-tooltip {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(232, 98, 42, 0.35);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Note: Do not hide #fab-root directly because Botpress v3.7 mounts .bpWebchat inside #fab-root */
+  </style>
+
   <!-- ==========================================================================
        VANILLA JAVASCRIPT LOGIC
        ========================================================================== -->
@@ -12512,8 +12662,117 @@
         });
       }
 
+      // =========================================================================
+      // 11. AIVIO PORTFOLIO ASSISTANT (Botpress Webchat v3.7 Controller)
+      // =========================================================================
+      const aivioChatToggle = document.getElementById('aivioChatToggle');
+      let aivioIsOpen = false;
+      let aivioPendingOpen = false;
+      let aivioBound = false;
+
+      function syncAivioState(openState) {
+        aivioIsOpen = !!openState;
+        if (aivioChatToggle) {
+          aivioChatToggle.classList.toggle('is-open', aivioIsOpen);
+          aivioChatToggle.setAttribute('aria-expanded', aivioIsOpen ? 'true' : 'false');
+          aivioChatToggle.setAttribute(
+            'aria-label',
+            aivioIsOpen ? 'Close Aivio Portfolio Assistant' : 'Open Aivio Portfolio Assistant'
+          );
+        }
+      }
+
+      function styleBotpressShadowDom() {
+        const fabRoot = document.getElementById('fab-root');
+        if (!fabRoot || !fabRoot.shadowRoot) return false;
+        if (fabRoot.shadowRoot.getElementById('aivio-shadow-overrides')) return true;
+
+        const styleEl = document.createElement('style');
+        styleEl.id = 'aivio-shadow-overrides';
+        styleEl.textContent = `
+          .bpFabContainer, .bpFab {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+          }
+          .bpWebchat {
+            z-index: 9999 !important;
+            bottom: 5.85rem !important;
+            right: 2rem !important;
+          }
+          @media (max-width: 768px) {
+            .bpWebchat {
+              bottom: 4.85rem !important;
+              right: 0.75rem !important;
+              left: 0.75rem !important;
+              width: auto !important;
+              max-width: calc(100vw - 1.5rem) !important;
+            }
+          }
+        `;
+        fabRoot.shadowRoot.appendChild(styleEl);
+        return true;
+      }
+
+      function bindBotpressEvents() {
+        styleBotpressShadowDom();
+        if (aivioBound || !window.botpress || typeof window.botpress.on !== 'function') return false;
+        aivioBound = true;
+
+        window.botpress.on('webchat:initialized', () => {
+          styleBotpressShadowDom();
+        });
+
+        window.botpress.on('webchat:ready', () => {
+          styleBotpressShadowDom();
+          if (aivioPendingOpen && typeof window.botpress.open === 'function') {
+            aivioPendingOpen = false;
+            window.botpress.open();
+          }
+        });
+
+        window.botpress.on('webchat:opened', () => {
+          styleBotpressShadowDom();
+          syncAivioState(true);
+        });
+        window.botpress.on('webchat:closed', () => syncAivioState(false));
+        return true;
+      }
+
+      if (aivioChatToggle) {
+        aivioChatToggle.addEventListener('click', () => {
+          bindBotpressEvents();
+          styleBotpressShadowDom();
+          if (window.botpress && typeof window.botpress.toggle === 'function') {
+            window.botpress.toggle();
+          } else if (window.botpress && typeof window.botpress.open === 'function') {
+            if (aivioIsOpen && typeof window.botpress.close === 'function') {
+              window.botpress.close();
+            } else {
+              window.botpress.open();
+            }
+          } else {
+            aivioPendingOpen = true;
+          }
+        });
+      }
+
+      // Poll briefly until deferred Botpress runtime attaches window.botpress & #fab-root shadowRoot
+      const bpBindTimer = setInterval(() => {
+        const eventsReady = bindBotpressEvents();
+        const shadowStyled = styleBotpressShadowDom();
+        if (eventsReady && shadowStyled) {
+          clearInterval(bpBindTimer);
+        }
+      }, 250);
+      setTimeout(() => clearInterval(bpBindTimer), 15000);
+
     });
   </script>
+
+  <!-- Aivio Portfolio Assistant (Botpress Webchat v3.7 + Private Server-Side Config Proxy) -->
+  <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+  <script src="/api/chat-config" defer></script>
 </body>
 
 </html>

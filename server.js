@@ -316,6 +316,63 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 3.6. Secure Botpress Chat Config Proxy (Reads BOTPRESS_CONFIG_URL from .env)
+  if (pathname === '/api/chat-config') {
+    const configUrl = (process.env.BOTPRESS_CONFIG_URL || '').trim();
+    const allowedHosts = ['files.bpcontent.cloud', 'cdn.botpress.cloud'];
+    let parsedConfig = null;
+    try {
+      if (configUrl) parsedConfig = new URL(configUrl);
+    } catch (e) { }
+
+    if (!parsedConfig || parsedConfig.protocol !== 'https:' || !allowedHosts.includes(parsedConfig.hostname)) {
+      res.writeHead(200, {
+        'Content-Type': 'application/javascript; charset=utf-8',
+        'Cache-Control': 'no-store'
+      });
+      res.end('/* Aivio chat config not configured */');
+      return;
+    }
+
+    const reqOptions = {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': '*/*'
+      }
+    };
+    https.get(configUrl, reqOptions, (upstreamRes) => {
+      if (upstreamRes.statusCode !== 200) {
+        res.writeHead(200, {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store'
+        });
+        res.end('/* Chat configuration temporarily unavailable */');
+        upstreamRes.resume();
+        return;
+      }
+
+      let body = '';
+      upstreamRes.setEncoding('utf8');
+      upstreamRes.on('data', (chunk) => { body += chunk; });
+      upstreamRes.on('end', () => {
+        res.writeHead(200, {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'private, no-store'
+        });
+        res.end(body);
+      });
+    }).on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(200, {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store'
+        });
+        res.end('/* Chat configuration unavailable */');
+      }
+    });
+    return;
+  }
+
   // 4. Static File Serving
   let safePath = decodeURI(pathname).replace(/^\/+/, '');
 

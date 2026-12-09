@@ -29,7 +29,8 @@ Designed with an obsidian dark aesthetic (`#0a0a0a`), warm orange accents (`#e86
 - **Job Market Command Center (`/jobs`)**: Standalone private AI job search dashboard protected behind authentication (private tool for owner; not accessible by the public), featuring 45 verified roles across LinkedIn, Indeed, and Naukri with AI profile match scoring.
 - **AI Pulse Live News Radar**: Real-time AI news feed with strict 50/50 symmetrical card grid, content sanitizer (strips raw markdown tables and login fragments), subtle orange left accent and hover outline glow, compact outline-to-fill action buttons, 5 category filter pills (All, AI Tools, Automation, LLMs, Business Tech), dynamic feed pool cycling on manual refresh, 30-minute client caching, and live Tavily Search API integration.
 - **Navigation & Accessibility**: Sticky glassmorphic header with compact **"Let's Talk"** CTA, 860px adaptive responsive breakpoint, floating 7-dot left section indicator, persistent vertical social sidebar, and 60fps scroll performance (`overflow-x: clip`, `requestAnimationFrame` scroll-spy, and scoped `will-change` card reveals).
-- **Vercel Serverless Architecture**: Production serverless endpoints (`/api/news.js`, `/api/jobs.js`, `/api/status.js`, `/api/video.js`) reading environment variables (`TAVILY_API_KEY`, `APIFY_TOKEN`) with zero hardcoded credentials and automatic cache fallback.
+- **Aivio Portfolio Assistant**: Integrated Botpress Webchat floating assistant in the bottom-right corner (`#aivioChatToggle`) matched to the obsidian & warm orange theme, backed by a private `/api/chat-config` serverless proxy.
+- **Vercel Serverless Architecture**: Production serverless endpoints (`/api/news.js`, `/api/jobs.js`, `/api/status.js`, `/api/video.js`, `/api/chat-config.js`) reading environment variables (`TAVILY_API_KEY`, `APIFY_TOKEN`, `BOTPRESS_CONFIG_URL`) with zero hardcoded credentials and automatic cache fallback.
 
 ---
 
@@ -38,6 +39,7 @@ Designed with an obsidian dark aesthetic (`#0a0a0a`), warm orange accents (`#e86
 ```
 Portfolio-website/
 ├── api/                                # Vercel Serverless Functions
+│   ├── chat-config.js                  # Private Botpress Webchat config proxy
 │   ├── jobs.js                         # Job catalog filtering & platform query endpoint
 │   ├── news.js                         # Tavily live AI news radar with cache fallback
 │   ├── status.js                       # Service telemetry & environment status
