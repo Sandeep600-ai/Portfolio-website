@@ -13,7 +13,9 @@ module.exports = async function handler(req, res) {
   }
 
   const category = (req.query.category || 'all').toLowerCase();
-  const apiKey = process.env.TAVILY_API_KEY;
+  const rawKey = process.env.TAVILY_API_KEY || '';
+  const apiKey = rawKey.trim().replace(/^["']|["']$/g, '');
+  let fallbackReason = apiKey ? null : 'no_api_key';
 
   // 1. If Tavily API Key is configured in Vercel Environment Variables, fetch live news
   if (apiKey) {
@@ -42,7 +44,7 @@ module.exports = async function handler(req, res) {
           search_depth: 'basic',
           include_answer: false,
           max_results: 8,
-          days: 7
+          time_range: 'week'
         })
       });
 
@@ -88,8 +90,12 @@ module.exports = async function handler(req, res) {
           });
           return;
         }
+        fallbackReason = 'tavily_empty_results';
+      } else {
+        fallbackReason = `tavily_http_${tavilyRes.status}`;
       }
     } catch (err) {
+      fallbackReason = 'tavily_exception';
       console.warn('Live Tavily fetch failed, falling back to cache:', err.message);
     }
   }
@@ -110,6 +116,7 @@ module.exports = async function handler(req, res) {
       res.setHeader('Cache-Control', isRefresh ? 'no-store' : 's-maxage=1800, stale-while-revalidate=3600');
       res.status(200).json({
         source: 'cached',
+        fallbackReason,
         lastUpdated: cache.lastUpdated,
         category: category,
         total: articles.length,

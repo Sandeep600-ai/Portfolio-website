@@ -130,7 +130,7 @@ The repository is pre-configured for one-click deployment on **Vercel**:
    * `APIFY_TOKEN` — Your Apify API token
    * `BOTPRESS_CONFIG_URL` — Your Botpress Webchat config script URL
 4. *(For automated weekly job updates)* In **GitHub Repository Settings** &rarr; **Secrets and variables** &rarr; **Actions**, add `APIFY_TOKEN`.
-5. Click **Deploy**. Vercel will automatically serve:
+5. Click **Deploy** (and **Redeploy** whenever you update Environment Variables). Vercel will automatically serve:
    * Static assets and HTML via Global CDN.
    * `/jobs` via clean rewrites in `vercel.json`.
    * `/api/news`, `/api/jobs`, `/api/status`, and `/api/video` via Serverless Functions.

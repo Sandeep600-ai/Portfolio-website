@@ -17,7 +17,8 @@ module.exports = async function handler(req, res) {
   const location = req.query.location;
   const type = req.query.type;
   const isRefresh = req.query.refresh === '1';
-  const apifyToken = process.env.APIFY_TOKEN;
+  const rawToken = process.env.APIFY_TOKEN || process.env.APIFY_API_TOKEN || '';
+  const apifyToken = rawToken.trim().replace(/^["']|["']$/g, '');
 
   try {
     let data = null;

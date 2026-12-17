@@ -15,8 +15,8 @@ module.exports = async function handler(req, res) {
   let info = {
     status: 'online',
     engine: 'vercel-serverless',
-    hasTavilyKey: !!process.env.TAVILY_API_KEY,
-    hasApifyToken: !!process.env.APIFY_TOKEN,
+    hasTavilyKey: !!(process.env.TAVILY_API_KEY && process.env.TAVILY_API_KEY.trim()),
+    hasApifyToken: !!((process.env.APIFY_TOKEN || process.env.APIFY_API_TOKEN || '').trim()),
     totalJobs: 0
   };
 

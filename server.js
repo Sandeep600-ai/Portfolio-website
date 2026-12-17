@@ -69,7 +69,8 @@ const server = http.createServer(async (req, res) => {
     const jobsFile = path.resolve(PUBLIC_DIR, 'data', 'jobs.json');
     const { fetchLatestApifyJobs, filterJobs } = require('./api/_apify-jobs');
     const isRefresh = parsedUrl.searchParams.get('refresh') === '1';
-    const apifyToken = process.env.APIFY_TOKEN;
+    const rawToken = process.env.APIFY_TOKEN || process.env.APIFY_API_TOKEN || '';
+    const apifyToken = rawToken.trim().replace(/^["']|["']$/g, '');
 
     try {
       let data = null;
@@ -144,7 +145,8 @@ const server = http.createServer(async (req, res) => {
   // 3. API: /api/news
   if (pathname === '/api/news') {
     const category = (parsedUrl.searchParams.get('category') || 'all').toLowerCase();
-    const apiKey = process.env.TAVILY_API_KEY;
+    const rawKey = process.env.TAVILY_API_KEY || '';
+    const apiKey = rawKey.trim().replace(/^["']|["']$/g, '');
 
     // A. If Tavily API Key is configured in environment / .env, fetch live results
     if (apiKey) {
@@ -170,7 +172,7 @@ const server = http.createServer(async (req, res) => {
             search_depth: 'basic',
             include_answer: false,
             max_results: 8,
-            days: 7
+            time_range: 'week'
           })
         });
 
