@@ -38,10 +38,11 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           api_key: apiKey,
           query: queryStr,
+          topic: 'news',
           search_depth: 'basic',
           include_answer: false,
           max_results: 8,
-          days: 14
+          days: 7
         })
       });
 
@@ -75,8 +76,9 @@ module.exports = async function handler(req, res) {
           }));
 
         if (articles.length > 0) {
+          const isRefresh = req.query.refresh === '1';
           res.setHeader('Content-Type', 'application/json');
-          res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');
+          res.setHeader('Cache-Control', isRefresh ? 'no-store' : 's-maxage=1800, stale-while-revalidate=3600');
           res.status(200).json({
             source: 'live-tavily',
             lastUpdated: new Date().toISOString(),
@@ -97,10 +99,15 @@ module.exports = async function handler(req, res) {
     const dataPath = path.resolve(process.cwd(), 'data', 'news.json');
     if (fs.existsSync(dataPath)) {
       const cache = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-      const articles = cache.categories[category] || cache.categories['all'] || [];
+      let articles = cache.categories[category] || cache.categories['all'] || [];
+      const isRefresh = req.query.refresh === '1';
+      if (isRefresh && articles.length > 4) {
+        const shift = Math.floor(Math.random() * (articles.length - 1)) + 1;
+        articles = [...articles.slice(shift), ...articles.slice(0, shift)];
+      }
 
       res.setHeader('Content-Type', 'application/json');
-      res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');
+      res.setHeader('Cache-Control', isRefresh ? 'no-store' : 's-maxage=1800, stale-while-revalidate=3600');
       res.status(200).json({
         source: 'cached',
         lastUpdated: cache.lastUpdated,

@@ -26,8 +26,8 @@ Designed with an obsidian dark aesthetic (`#0a0a0a`), warm orange accents (`#e86
 - **Interactive Project Details Modal & Multi-Tab Galleries**: Deep-dive modal presenting verified business problems, solution overviews, high-contrast workflow pipelines, multi-tab high-resolution interface galleries with dynamic authentic headings, business & industry use cases, key benefits, and implementation contributions.
 - **Native HTML5 Video Streaming Proxy & Theatre View (`/api/video` + `#projectVideoPopupModal`)**: All 6 project walkthrough videos remain hosted on Google Drive (zero local video bloat) and stream on-the-fly via an HTTP 206 byte-range proxy (`/api/video?id=...`) directly into native HTML5 `<video controls playsinline>` players across desktop and mobile, with an optional Theatre View cinema modal.
 - **Ultra-Crisp Visual Assets**: Dedicated 16:9 widescreen high-definition visual assets (`assets/projects/`) optimized for high-DPI, Retina, and 4K displays.
-- **Job Market Command Center (`/jobs`)**: Standalone private AI job search dashboard protected behind authentication (private tool for owner; not accessible by the public), featuring 45 verified roles across LinkedIn, Indeed, and Naukri with AI profile match scoring.
-- **AI Pulse Live News Radar**: Real-time AI news feed with strict 50/50 symmetrical card grid, content sanitizer (strips raw markdown tables and login fragments), subtle orange left accent and hover outline glow, compact outline-to-fill action buttons, 5 category filter pills (All, AI Tools, Automation, LLMs, Business Tech), dynamic feed pool cycling on manual refresh, 30-minute client caching, and live Tavily Search API integration.
+- **Job Market Command Center (`/jobs`)**: Standalone private AI job search dashboard protected behind authentication (private tool for owner; not accessible by the public), featuring 45 verified roles across LinkedIn, Indeed, and Naukri with AI profile match scoring, a **Refresh Jobs** button (`?refresh=1` via `APIFY_TOKEN`), strict 7-day freshness filtering (`api/_apify-jobs.js`), and automated weekly updates via GitHub Actions (`.github/workflows/weekly-jobs.yml` + `scripts/update-jobs.js`).
+- **AI Pulse Live News Radar**: Real-time 7-day AI news feed with strict 50/50 symmetrical card grid, content sanitizer (strips raw markdown tables and login fragments), subtle orange left accent and hover outline glow, compact outline-to-fill action buttons, 5 category filter pills (All, AI Tools, Automation, LLMs, Business Tech), dynamic feed pool cycling and `Cache-Control: no-store` bypass on manual refresh, 30-minute client caching, and live Tavily Search API integration (`TAVILY_API_KEY`).
 - **Navigation & Accessibility**: Sticky glassmorphic header with compact **"Let's Talk"** CTA, 860px adaptive responsive breakpoint, floating 7-dot left section indicator, persistent vertical social sidebar, and 60fps scroll performance (`overflow-x: clip`, `requestAnimationFrame` scroll-spy, and scoped `will-change` card reveals).
 - **Aivio Portfolio Assistant**: Integrated Botpress Webchat floating assistant in the bottom-right corner (`#aivioChatToggle`) matched to the obsidian & warm orange theme, backed by a private `/api/chat-config` serverless proxy.
 - **Vercel Serverless Architecture**: Production serverless endpoints (`/api/news.js`, `/api/jobs.js`, `/api/status.js`, `/api/video.js`, `/api/chat-config.js`) reading environment variables (`TAVILY_API_KEY`, `APIFY_TOKEN`, `BOTPRESS_CONFIG_URL`) with zero hardcoded credentials and automatic cache fallback.
@@ -38,9 +38,13 @@ Designed with an obsidian dark aesthetic (`#0a0a0a`), warm orange accents (`#e86
 
 ```
 Portfolio-website/
+├── .github/
+│   └── workflows/
+│       └── weekly-jobs.yml             # Weekly Monday cron to refresh data/jobs.json via Apify
 ├── api/                                # Vercel Serverless Functions
+│   ├── _apify-jobs.js                  # Shared Apify normalizer, 7-day filter & query helper
 │   ├── chat-config.js                  # Private Botpress Webchat config proxy
-│   ├── jobs.js                         # Job catalog filtering & platform query endpoint
+│   ├── jobs.js                         # Job catalog filtering & live Apify refresh endpoint
 │   ├── news.js                         # Tavily live AI news radar with cache fallback
 │   ├── status.js                       # Service telemetry & environment status
 │   └── video.js                        # Google Drive HTTP 206 byte-range video streaming proxy
@@ -78,6 +82,8 @@ Portfolio-website/
 ├── package.json                        # Development configuration & dependencies
 ├── PROGRESS.md                         # Live project progress ledger & activity history
 ├── README.md                           # Comprehensive documentation (this file)
+├── scripts/
+│   └── update-jobs.js                  # Weekly Apify jobs updater (LinkedIn, Indeed, Naukri)
 ├── server.js                           # Local Node.js development server
 └── vercel.json                         # Vercel deployment rewrites & caching rules
 ```
@@ -122,7 +128,9 @@ The repository is pre-configured for one-click deployment on **Vercel**:
 3. In **Project Settings** &rarr; **Environment Variables**, add:
    * `TAVILY_API_KEY` — Your Tavily Search API key
    * `APIFY_TOKEN` — Your Apify API token
-4. Click **Deploy**. Vercel will automatically serve:
+   * `BOTPRESS_CONFIG_URL` — Your Botpress Webchat config script URL
+4. *(For automated weekly job updates)* In **GitHub Repository Settings** &rarr; **Secrets and variables** &rarr; **Actions**, add `APIFY_TOKEN`.
+5. Click **Deploy**. Vercel will automatically serve:
    * Static assets and HTML via Global CDN.
    * `/jobs` via clean rewrites in `vercel.json`.
    * `/api/news`, `/api/jobs`, `/api/status`, and `/api/video` via Serverless Functions.

@@ -32,6 +32,7 @@ out/
 
 # 5. Internal Development Scripts & One-Off Tooling
 scripts/
+!scripts/update-jobs.js
 *.ps1
 
 # 6. Operating System Metadata

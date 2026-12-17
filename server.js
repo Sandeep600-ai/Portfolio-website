@@ -67,65 +67,49 @@ const server = http.createServer(async (req, res) => {
   // 1. API: /api/jobs
   if (pathname === '/api/jobs') {
     const jobsFile = path.resolve(PUBLIC_DIR, 'data', 'jobs.json');
-    if (!fs.existsSync(jobsFile)) {
-      res.writeHead(404, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Jobs data not found' }));
-      return;
-    }
+    const { fetchLatestApifyJobs, filterJobs } = require('./api/_apify-jobs');
+    const isRefresh = parsedUrl.searchParams.get('refresh') === '1';
+    const apifyToken = process.env.APIFY_TOKEN;
 
     try {
-      const data = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
+      let data = null;
+      let source = 'cached';
+
+      if (isRefresh && apifyToken) {
+        const liveData = await fetchLatestApifyJobs(apifyToken);
+        if (liveData && liveData.jobs.length > 0) {
+          data = liveData;
+          source = 'live-apify';
+          try {
+            fs.writeFileSync(jobsFile, JSON.stringify(liveData, null, 2));
+          } catch (writeErr) {
+            console.warn('[server.js] Could not persist live Apify jobs:', writeErr.message);
+          }
+        }
+      }
+
+      if (!data) {
+        if (!fs.existsSync(jobsFile)) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Jobs data not found' }));
+          return;
+        }
+        data = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
+      }
+
       const platform = parsedUrl.searchParams.get('platform');
       const q = (parsedUrl.searchParams.get('q') || '').toLowerCase().trim();
       const location = parsedUrl.searchParams.get('location');
       const type = parsedUrl.searchParams.get('type');
 
-      let filtered = data.jobs || [];
-
-      if (platform && platform !== 'all') {
-        filtered = filtered.filter(j => (j.platform || '').toLowerCase() === platform.toLowerCase());
-      }
-
-      if (q) {
-        filtered = filtered.filter(j =>
-          (j.title || '').toLowerCase().includes(q) ||
-          (j.company || '').toLowerCase().includes(q) ||
-          (Array.isArray(j.skills) && j.skills.some(s => s.toLowerCase().includes(q))) ||
-          (j.description || '').toLowerCase().includes(q)
-        );
-      }
-
-      if (location && location !== 'All') {
-        if (location.toLowerCase() === 'remote') {
-          filtered = filtered.filter(j =>
-            (j.location || '').toLowerCase().includes('remote') ||
-            (j.type || '').toLowerCase().includes('remote')
-          );
-        } else {
-          filtered = filtered.filter(j =>
-            (j.location || '').toLowerCase().includes(location.toLowerCase())
-          );
-        }
-      }
-
-      if (type && type.toLowerCase() !== 'all') {
-        if (type.toLowerCase() === 'remote') {
-          filtered = filtered.filter(j =>
-            (j.location || '').toLowerCase().includes('remote') ||
-            (j.type || '').toLowerCase().includes('remote')
-          );
-        } else {
-          filtered = filtered.filter(j =>
-            (j.type || '').toLowerCase() === type.toLowerCase()
-          );
-        }
-      }
+      const filtered = filterJobs(data.jobs || [], { platform, q, location, type });
 
       res.writeHead(200, {
         'Content-Type': 'application/json',
-        'Cache-Control': 'no-cache'
+        'Cache-Control': isRefresh ? 'no-store' : 'no-cache'
       });
       res.end(JSON.stringify({
+        source,
         lastUpdated: data.lastUpdated,
         total: filtered.length,
         totalInCatalog: (data.jobs || []).length,
@@ -182,10 +166,11 @@ const server = http.createServer(async (req, res) => {
           body: JSON.stringify({
             api_key: apiKey,
             query: queryStr,
+            topic: 'news',
             search_depth: 'basic',
             include_answer: false,
             max_results: 8,
-            days: 14
+            days: 7
           })
         });
 
@@ -219,9 +204,10 @@ const server = http.createServer(async (req, res) => {
             }));
 
           if (articles.length > 0) {
+            const isRefresh = parsedUrl.searchParams.get('refresh') === '1';
             res.writeHead(200, {
               'Content-Type': 'application/json',
-              'Cache-Control': 'no-cache'
+              'Cache-Control': isRefresh ? 'no-store' : 'no-cache'
             });
             res.end(JSON.stringify({
               source: 'live-tavily',

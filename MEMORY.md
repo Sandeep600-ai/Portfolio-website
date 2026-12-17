@@ -999,8 +999,12 @@ Sandeep Kumar is an aspiring AI solutions professional exploring Generative AI, 
       - Injected scoped Shadow DOM styles into `#fab-root.shadowRoot` (`styleBotpressShadowDom()`) to hide Botpress's default `.bpFabContainer` while keeping `.bpWebchat` visible and properly positioned on desktop and mobile (including mobile `top: 4.5rem`, `bottom: 4.85rem`, `max-height: calc(100dvh - 9.35rem)` so the header & Restart Conversation button stay fully visible).
       - Cleaned up 10 unused React/TypeScript scaffolding files (`src/`, `components/`, `lib/`, `types/`, `tsconfig.json`) with zero references in the zero-build portfolio, and removed `tsconfig.json` from `README.md`.
       - Verified live on `http://localhost:3000/` via Chrome DevTools across Desktop (`1440x900`) and Mobile (`390x844`) with 0 console errors, HTTP 200 on `/api/chat-config` & `/api/news`, working modals, 4-phrase typewriter, and zero horizontal overflow; stopped local dev server cleanly.
+  - **Completed in Session (2026-12-17)**:
+    - **Tavily Live News Refresh & 7-Day Window**: Updated `api/news.js` and `server.js` to query Tavily with `topic: 'news'` and `days: 7`, bypassing CDN cache (`Cache-Control: no-store`) when `?refresh=1` is passed. Refreshed `data/news.json` via Tavily MCP across all 5 categories with genuine December 2026 articles.
+    - **Weekly Automated Apify Jobs & Strict 7-Day Filter**: Created `api/_apify-jobs.js` (normalizers for LinkedIn, Indeed, Naukri + `isWithinLast7Days()` strict 7-day freshness filter + `fetchLatestApifyJobs()` + `filterJobs()`). Wired `api/jobs.js` and `server.js` to support `?refresh=1` live dataset pulls via `APIFY_TOKEN` with automatic fallback to `data/jobs.json` so job cards always stay visible. Upgraded `scripts/update-jobs.js` (un-ignored in `.gitignore`) and added `.github/workflows/weekly-jobs.yml` (Monday `06:00 UTC` cron) for automated weekly updates.
+    - **`/jobs` Refresh Button & Mobile Header Polish**: Added `#btnRefreshJobs` (`Refresh Jobs`) beside `Live Radar Active` in `jobs/index.html` with Dark/Light mode support, fixed `dashKeywordInput` TDZ initialization order in `executeDashSearch()`, and added mobile `.view-header-right` flex-wrap & compact pill sizing for `390x844`.
+    - **Verification**: Verified via `node -c` and `browser` subagent across Desktop (`1440x900`) and Mobile (`390x844`) with 0 JS console errors and 0 horizontal overflow.
 - **Starting Point for Next Session**:
-  - Codebase is 100% clean, verified across Desktop (`1440x900`) and Mobile (`390x844`), and ready for production deployment on Vercel.
-  - All 6 projects, Job Market (`/jobs`), AI Pulse, Contact, and Hero 3D + typewriter + 60fps card scrolling are complete and verified.
-  - Dev server stopped cleanly per On-Demand Local Dev Server Policy.
+  - Codebase is 100% clean, verified across Desktop (`1440x900`) and Mobile (`390x844`), and ready for GitHub push & Vercel deployment.
+  - After deploying on GitHub/Vercel, add `TAVILY_API_KEY`, `APIFY_TOKEN`, and `BOTPRESS_CONFIG_URL` in Vercel Environment Variables, and `APIFY_TOKEN` in GitHub Repository Secrets for the weekly Monday cron.
 

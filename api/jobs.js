@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
+const { fetchLatestApifyJobs, filterJobs } = require('./_apify-jobs');
 
 module.exports = async function handler(req, res) {
-  // Enable CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -16,59 +16,38 @@ module.exports = async function handler(req, res) {
   const q = (req.query.q || '').toLowerCase().trim();
   const location = req.query.location;
   const type = req.query.type;
+  const isRefresh = req.query.refresh === '1';
+  const apifyToken = process.env.APIFY_TOKEN;
 
   try {
-    const dataPath = path.resolve(process.cwd(), 'data', 'jobs.json');
-    if (!fs.existsSync(dataPath)) {
-      res.status(404).json({ error: 'Jobs data not found' });
-      return;
-    }
+    let data = null;
+    let source = 'cached';
 
-    const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-    let filtered = data.jobs || [];
-
-    if (platform && platform !== 'all') {
-      filtered = filtered.filter(j => (j.platform || '').toLowerCase() === platform.toLowerCase());
-    }
-
-    if (q) {
-      filtered = filtered.filter(j =>
-        (j.title || '').toLowerCase().includes(q) ||
-        (j.company || '').toLowerCase().includes(q) ||
-        (Array.isArray(j.skills) && j.skills.some(s => s.toLowerCase().includes(q))) ||
-        (j.description || '').toLowerCase().includes(q)
-      );
-    }
-
-    if (location && location !== 'All') {
-      if (location.toLowerCase() === 'remote') {
-        filtered = filtered.filter(j =>
-          (j.location || '').toLowerCase().includes('remote') ||
-          (j.type || '').toLowerCase().includes('remote')
-        );
-      } else {
-        filtered = filtered.filter(j =>
-          (j.location || '').toLowerCase().includes(location.toLowerCase())
-        );
+    // 1. If refresh requested and APIFY_TOKEN is set in Vercel, pull latest Apify dataset items
+    if (isRefresh && apifyToken) {
+      const liveData = await fetchLatestApifyJobs(apifyToken);
+      if (liveData && liveData.jobs.length > 0) {
+        data = liveData;
+        source = 'live-apify';
       }
     }
 
-    if (type && type.toLowerCase() !== 'all') {
-      if (type.toLowerCase() === 'remote') {
-        filtered = filtered.filter(j =>
-          (j.location || '').toLowerCase().includes('remote') ||
-          (j.type || '').toLowerCase().includes('remote')
-        );
-      } else {
-        filtered = filtered.filter(j =>
-          (j.type || '').toLowerCase() === type.toLowerCase()
-        );
+    // 2. Default / Fallback: serve weekly-updated data/jobs.json so cards always stay visible
+    if (!data) {
+      const dataPath = path.resolve(process.cwd(), 'data', 'jobs.json');
+      if (!fs.existsSync(dataPath)) {
+        res.status(404).json({ error: 'Jobs data not found' });
+        return;
       }
+      data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
     }
+
+    const filtered = filterJobs(data.jobs || [], { platform, q, location, type });
 
     res.setHeader('Content-Type', 'application/json');
-    res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1800');
+    res.setHeader('Cache-Control', isRefresh ? 'no-store' : 's-maxage=600, stale-while-revalidate=1800');
     res.status(200).json({
+      source,
       lastUpdated: data.lastUpdated,
       total: filtered.length,
       totalInCatalog: (data.jobs || []).length,

@@ -538,6 +538,38 @@
       animation: pulse-dot 2s infinite;
     }
 
+    .btn-refresh-jobs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #d4d4d4;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-refresh-jobs:hover {
+      border-color: rgba(232, 98, 42, 0.55);
+      color: #ffffff;
+      background: rgba(232, 98, 42, 0.1);
+    }
+
+    .btn-refresh-jobs.spinning svg {
+      animation: spin-refresh 0.8s linear infinite;
+    }
+
+    @keyframes spin-refresh {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     /* ==========================================================================
        FIND JOBS VIEW (Matches screenshot 1-to-1)
        ========================================================================== */
@@ -1461,6 +1493,16 @@
         align-items: flex-start;
         gap: 0.75rem;
       }
+      .view-header-right {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .btn-refresh-jobs,
+      .view-header-stats {
+        padding: 0.36rem 0.75rem;
+        font-size: 0.7rem;
+      }
       .search-inputs-row {
         flex-direction: column;
         align-items: stretch;
@@ -1637,6 +1679,19 @@
       border-color: rgba(0, 0, 0, 0.08) !important;
       color: #475569 !important;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03) !important;
+    }
+
+    [data-theme="light"] .btn-refresh-jobs {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+      color: #334155 !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03) !important;
+    }
+
+    [data-theme="light"] .btn-refresh-jobs:hover {
+      border-color: #d4531f !important;
+      color: #d4531f !important;
+      background: rgba(212, 83, 31, 0.06) !important;
     }
 
     /* Controls: Search Inputs & Location Select */
@@ -2004,6 +2059,10 @@
             <p class="view-subtitle">Search open roles matching your criteria</p>
           </div>
           <div class="view-header-right">
+            <button type="button" class="btn-refresh-jobs" id="btnRefreshJobs" aria-label="Refresh latest jobs" title="Fetch latest jobs via Apify">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span>Refresh Jobs</span>
+            </button>
             <div class="view-header-stats">
               <span class="live-status-dot"></span>
               <span>Live Radar Active</span>
@@ -3700,12 +3759,25 @@
         });
       }
 
-      async function executeDashSearch() {
+      // Refresh Jobs Button
+      const btnRefreshJobs = document.getElementById('btnRefreshJobs');
+      if (btnRefreshJobs) {
+        btnRefreshJobs.addEventListener('click', () => {
+          executeDashSearch(true);
+        });
+      }
+
+      async function executeDashSearch(forceRefresh = false) {
         const initialPrompt = document.getElementById('initialPrompt');
         const skeletonGrid = document.getElementById('dashSkeletonGrid');
         const resultsGrid = document.getElementById('dashResultsGrid');
-        const query = dashKeywordInput ? dashKeywordInput.value.trim().toLowerCase() : '';
-        const location = dashLocationSelect ? dashLocationSelect.value : 'All';
+        const kwInput = document.getElementById('dashKeywordInput');
+        const locSelect = document.getElementById('dashLocationSelect');
+        const refreshBtn = document.getElementById('btnRefreshJobs');
+        const query = kwInput ? kwInput.value.trim().toLowerCase() : '';
+        const location = locSelect ? locSelect.value : 'All';
+
+        if (forceRefresh && refreshBtn) refreshBtn.classList.add('spinning');
 
         const resultsMetaBar = document.getElementById('dashResultsMetaBar');
         if (initialPrompt) initialPrompt.style.display = 'none';
@@ -3717,7 +3789,7 @@
         try {
           // Attempt to query live API backend
           let jobsList = [];
-          const apiUrl = `/api/jobs?platform=${encodeURIComponent(activePlatform)}&q=${encodeURIComponent(query)}&location=${encodeURIComponent(location)}&type=${encodeURIComponent(activePillType)}`;
+          const apiUrl = `/api/jobs?platform=${encodeURIComponent(activePlatform)}&q=${encodeURIComponent(query)}&location=${encodeURIComponent(location)}&type=${encodeURIComponent(activePillType)}${forceRefresh ? '&refresh=1' : ''}`;
           
           try {
             const resp = await fetch(apiUrl);
@@ -3790,6 +3862,9 @@
               </button>
             </div>
           `;
+        } finally {
+          const refreshBtn = document.getElementById('btnRefreshJobs');
+          if (refreshBtn) refreshBtn.classList.remove('spinning');
         }
       }
 
