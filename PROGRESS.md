@@ -4,12 +4,12 @@ Tracking active, completed, and upcoming milestones for Sandeep Kumar's personal
 
 ---
 
-## Current Status: Phase 1, Phase 2, Phase 3 & All 6 Projects Showcase Complete
+## Current Status: Phase 1, Phase 2, Phase 3 & All 7 Projects Showcase Complete
 
 ```
-[██████████████████████████████] 100% All 6 Projects Showcase Complete (LedgerAdvance, Complaint Automation, Custom MCP Server, Custom RAG System, Excitel Chatbot, AI Interview Scheduling Agent)
+[██████████████████████████████] 100% All 7 Projects Showcase Complete (LedgerAdvance, Complaint Automation, AI Lead Intelligence System, Custom MCP Server, Custom RAG System, Excitel Chatbot, AI Interview Scheduling Agent)
 Status: index.html fully built with 3D robot hero, Profile, Skills, Projects, Job Market card, AI Pulse live radar, and Contact.
-All 6 Projects upgraded with authentic demonstration videos, multi-tab interactive screenshot galleries, official GitHub repositories (where applicable), verified Notion metadata, and responsive action CTAs.
+All 7 Projects upgraded with authentic demonstration videos, multi-tab interactive screenshot galleries, official GitHub repositories (where applicable), verified metadata, and responsive action CTAs.
 Consistent lightweight native video playback solution implemented via /api/video HTTP 206 byte-range streaming proxy from Google Drive, eliminating mobile login blocks and third-party cookie restrictions without repository bloat.
 Dynamic galleryHeading architecture with authentic titles matching real Notion screenshots (RAG-Pinecone Canvas, Botpress Studio, Vapi Voice Assistant).
 Both desktop (1280px) and mobile (390px) layouts verified in DevTools with zero horizontal overflow.
@@ -141,6 +141,7 @@ Dev server operational on-demand.
 
 | Date / Timestamp | Action | Status | Notes |
 | :--- | :--- | :--- | :--- |
+| 2026-12-18 16:48 | Added AI Lead Intelligence System (#3 Project Showcase) & Hardened `/api/video` | Done | Integrated `AI Lead Intelligence System` at position #3 in `#projects` (before `Custom MCP Server`) with card thumbnail (`assets/projects/lead-intelligence.jpg`), 3-tab gallery (`n8n Workflow`, `Profile Report`, `Pain Points & ROI` in `assets/projects/lead-intelligence/`), GitHub link (`https://github.com/Sandeep600-ai/AI-Lead-Intelligence-System`), Google Drive video streaming (`/api/video?id=1STOWUoJpLgvieF63r1ZBUIwyuFZpJZkI` + Theatre View), and full modal details; hardened `/api/video` in `server.js` & `api/video.js` with automatic HTTP redirect handling (`301`/`302`/`303`/`307`/`308`) and socket cleanup; verified via browser subagent on Desktop (`1280×800`) & Mobile (`390×844`) in Dark/Light modes |
 | 2026-12-17 17:18 | Live Tavily News Refresh, Weekly Apify Automation & `/jobs` Refresh Button | Done | Updated `api/news.js` & `server.js` (`topic: 'news'`, `time_range: 'week'`, `Cache-Control: no-store` on `?refresh=1`, key trimming); refreshed `data/news.json` with real Dec 2026 Tavily MCP articles; added `api/_apify-jobs.js` (strict `isWithinLast7Days()` 7-day filter) and wired `api/jobs.js`, `api/status.js`, & `server.js` (`APIFY_TOKEN`/`APIFY_API_TOKEN` trimming, `?refresh=1` Apify dataset pulls, `data/jobs.json` fallback); upgraded `scripts/update-jobs.js` and added `.github/workflows/weekly-jobs.yml` (Monday 06:00 UTC cron); added `#btnRefreshJobs` to `jobs/index.html` (Dark & Light modes), fixed `dashKeywordInput` TDZ init order, and fixed mobile `.view-header-right` wrapping at `390×844`; verified via browser subagent on localhost and live Vercel |
 | 2026-12-09 18:30 | Aivio Portfolio Assistant, Mobile Chat Fix & Repo Cleanup | Done | Added `/api/chat-config` proxy (`api/chat-config.js` & `server.js`) reading `BOTPRESS_CONFIG_URL` from `.env` / Vercel; added themed bottom-right `#aivioChatToggle` with Dark/Light support and Shadow DOM overrides (`styleBotpressShadowDom()`, including mobile `top: 4.5rem` / `max-height: calc(100dvh - 9.35rem)` so the header & Restart button never clip); removed 10 unused React/TS files (`src/`, `components/`, `lib/`, `types/`, `tsconfig.json`); verified full Desktop (`1440×900`) & Mobile (`390×844`) QA with 0 console errors |
 | 2026-12-06 15:10 | Global Scroll Performance & Hero Stability Fix | Done | Replaced double `overflow-x: hidden` with `overflow-x: clip` on `body`; scoped `.fade-up:not(.in-view)` to release `will-change` after reveal; throttled scroll-spy with `requestAnimationFrame`; promoted `.site-header` to its own GPU layer; switched `DM Sans` to `display=block`, stabilized `.hero-terminal-pill` width, restored smooth Hero `<spline-viewer>` entrance transition, and ensured 4-phrase `typeWriter()` runs across Desktop & Mobile |
