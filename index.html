@@ -1764,16 +1764,14 @@
       background: var(--bg);
     }
 
-    /* Natural Ambient Glow (Seamless with obsidian #0a0a0a background) */
+    /* Seamless Obsidian Background Matching All Other Sections */
     .hero-section::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 20%, rgba(232, 98, 42, 0.08) 0%, transparent 70%),
-        radial-gradient(circle at 85% 65%, rgba(232, 98, 42, 0.035) 0%, transparent 60%);
+      background: radial-gradient(ellipse 55% 45% at 50% 25%, rgba(232, 98, 42, 0.03) 0%, transparent 70%);
     }
 
     /* Hero Subtle Scroll Down Indicator */
@@ -6735,27 +6733,70 @@
         max-width: 100%;
         width: 100%;
         pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-eyebrow {
+        justify-content: center;
+        margin-bottom: 0.55rem;
+      }
+
+      .hero-title {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: baseline;
+        gap: 0.24em;
+        line-height: 1.05;
+        margin-bottom: 0.65rem;
+      }
+
+      .hero-title-first,
+      .hero-title-last {
+        display: inline;
+        line-height: 1.05;
+      }
+
+      .hero-terminal-pill {
+        max-width: 100%;
+        min-width: 0;
+        justify-content: center;
+      }
+
+      .hero-terminal-pill .terminal-cmd {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .hero-terminal-pill .terminal-cursor {
+        flex-shrink: 0;
       }
 
       .hero-actions {
         display: flex;
         flex-direction: row;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center;
         gap: 0.85rem;
         flex-wrap: nowrap;
       }
 
       .hero-visual-slot {
+        order: -1;
         flex: none;
         position: relative;
         right: auto;
         top: auto;
         transform: none;
         width: 100%;
-        max-width: clamp(340px, 92vw, 460px);
-        height: clamp(380px, 54vh, 480px);
-        margin: 1.5rem auto 0;
+        max-width: clamp(300px, 88vw, 400px);
+        height: clamp(290px, 40vh, 380px);
+        margin: 0 auto 0.5rem;
         display: flex;
         align-items: flex-end;
         justify-content: center;
@@ -7238,74 +7279,106 @@
 
       .hero-section {
         min-height: auto;
-        padding: 4.5rem 0 1.5rem;
+        padding: 4.1rem 0 1.75rem;
+      }
+
+      .hero-content {
+        padding: 0 0.25rem;
+        align-items: center;
+        text-align: center;
       }
 
       .hero-eyebrow {
-        font-size: 0.76rem;
-        line-height: 1.45;
-        margin-bottom: 0.85rem;
+        font-size: 0.69rem;
+        line-height: 1.4;
+        margin-bottom: 0.45rem;
+        justify-content: center;
+        white-space: nowrap;
       }
 
       .hero-title {
-        line-height: 0.94;
-        margin-bottom: 0.95rem;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: baseline;
+        gap: 0.22em;
+        line-height: 1.05;
+        margin-bottom: 0.55rem;
+        align-self: center;
       }
 
-      .hero-title-first {
-        font-size: clamp(2.95rem, 12.8vw, 3.65rem);
-        line-height: 0.92;
-      }
-
+      .hero-title-first,
       .hero-title-last {
-        font-size: clamp(2.4rem, 10.2vw, 3rem);
-        line-height: 0.94;
+        font-size: clamp(2rem, 8.8vw, 2.55rem);
+        line-height: 1.05;
+        display: inline;
       }
 
       .hero-terminal-pill {
-        font-size: clamp(0.72rem, 3.2vw, 0.8rem);
-        padding: 0.45rem 0.85rem;
-        gap: 0.45rem;
-        margin-bottom: 1rem;
+        font-size: clamp(0.65rem, 2.65vw, 0.74rem);
+        padding: 0.42rem 0.65rem;
+        gap: 0.35rem;
+        margin-bottom: 0.65rem;
+        width: 100%;
+        min-width: 0;
         max-width: 100%;
+        justify-content: center;
+      }
+
+      .hero-terminal-pill .terminal-cmd {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .hero-terminal-pill .terminal-cursor {
+        flex-shrink: 0;
+        width: 6px;
+        height: 1.1em;
       }
 
       .hero-bio {
-        font-size: 0.92rem;
-        line-height: 1.55;
-        margin-bottom: 1.15rem;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        margin-bottom: 0.85rem;
+        max-width: 34ch;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .hero-actions {
         display: flex;
         flex-direction: row;
         align-items: center;
-        justify-content: flex-start;
-        gap: clamp(0.5rem, 2.5vw, 0.75rem);
+        justify-content: center;
+        gap: 0.65rem;
         width: 100%;
-        margin-top: 1.25rem;
+        margin-top: 0.15rem;
         flex-wrap: nowrap;
       }
 
       .btn-hero-primary,
       .btn-hero-secondary {
         flex: 0 0 auto;
+        width: auto;
         white-space: nowrap;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0.72rem clamp(0.75rem, 2.8vw, 1.2rem);
-        font-size: clamp(0.82rem, 3.2vw, 0.92rem);
+        padding: 0.72rem 1.15rem;
+        font-size: 0.88rem;
         font-weight: 600;
         border-radius: 9px;
       }
 
       .hero-visual-slot {
+        order: -1;
         flex: none;
         width: 100%;
-        max-width: clamp(320px, 94vw, 390px);
-        height: clamp(350px, 50vh, 430px);
-        margin: 1.35rem auto 0;
+        max-width: clamp(260px, 82vw, 330px);
+        height: clamp(245px, 34vh, 305px);
+        margin: 0 auto 0.25rem;
         display: flex;
         align-items: flex-end;
         justify-content: center;
