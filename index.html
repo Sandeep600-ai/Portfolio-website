@@ -207,7 +207,7 @@
     [data-theme="light"] .private-jobs-card,
     [data-theme="light"] .pulse-news-card,
     [data-theme="light"] .contact-card-item,
-    [data-theme="light"] .contact-form-card {
+    [data-theme="light"] .contact-showcase-card {
       background: #ffffff;
       border-color: rgba(0, 0, 0, 0.08);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -1077,47 +1077,65 @@
       color: var(--accent) !important;
     }
 
-    [data-theme="light"] .contact-form-card {
-      background: #ffffff !important;
+    [data-theme="light"] .contact-showcase-card {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 83, 31, 0.06) 0%, #ffffff 55%) !important;
       border-color: rgba(0, 0, 0, 0.08) !important;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04) !important;
-      transition: var(--transition);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.05) !important;
     }
 
-    [data-theme="light"] .contact-form-card:hover,
-    [data-theme="light"] .contact-form-card:focus-within {
-      border-color: rgba(212, 83, 31, 0.45) !important;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06), 0 0 18px rgba(212, 83, 31, 0.1) !important;
+    [data-theme="light"] .contact-showcase-card:hover {
+      border-color: rgba(212, 83, 31, 0.4) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07), 0 0 22px rgba(212, 83, 31, 0.08) !important;
     }
 
-    [data-theme="light"] .form-input:hover:not(:focus),
-    [data-theme="light"] .form-textarea:hover:not(:focus) {
-      border-color: rgba(212, 83, 31, 0.28) !important;
+    [data-theme="light"] .contact-showcase-heading {
+      color: #0f172a !important;
     }
 
-    [data-theme="light"] .copy-btn {
+    [data-theme="light"] .contact-showcase-subtitle {
+      color: #475569 !important;
+    }
+
+    [data-theme="light"] .contact-email-pill-bar {
       background: #f8fafc !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+    }
+
+    [data-theme="light"] .contact-email-address {
+      color: #0f172a !important;
+    }
+
+    [data-theme="light"] .contact-copy-pill-btn {
+      background: #ffffff !important;
       border-color: rgba(0, 0, 0, 0.12) !important;
       color: #475569 !important;
     }
 
-    [data-theme="light"] .copy-btn:hover {
+    [data-theme="light"] .contact-copy-pill-btn:hover {
       border-color: var(--accent) !important;
       color: var(--accent) !important;
-      background: rgba(212, 83, 31, 0.08) !important;
+      background: rgba(212, 83, 31, 0.06) !important;
     }
 
-    [data-theme="light"] .form-input,
-    [data-theme="light"] .form-textarea {
-      background: #ffffff;
-      border-color: rgba(0, 0, 0, 0.12);
-      color: #0f172a;
+    [data-theme="light"] .contact-showcase-divider {
+      border-top-color: rgba(0, 0, 0, 0.08) !important;
     }
 
-    [data-theme="light"] .form-input:focus,
-    [data-theme="light"] .form-textarea:focus {
-      background: #ffffff;
-      border-color: var(--accent);
+    [data-theme="light"] .contact-strip-item + .contact-strip-item {
+      border-left-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    [data-theme="light"] .contact-strip-label {
+      color: #64748b !important;
+    }
+
+    [data-theme="light"] .contact-strip-value {
+      color: #0f172a !important;
+    }
+
+    [data-theme="light"] a.contact-strip-item:hover .contact-strip-value {
+      color: var(--accent) !important;
+    }
       box-shadow: 0 0 0 3px rgba(212, 83, 31, 0.15);
     }
 
@@ -6347,117 +6365,223 @@
       color: var(--accent);
     }
 
-    /* Contact Form */
-    .contact-form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
+    /* Centered Executive Contact Showcase */
+    .contact-showcase-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(232, 98, 42, 0.1) 0%, rgba(20, 20, 20, 0.98) 52%, var(--surface) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 3.25rem 2.75rem 2.5rem;
+      text-align: center;
+      overflow: hidden;
       transition: var(--transition);
     }
 
-    .contact-form-card:hover,
-    .contact-form-card:focus-within {
-      border-color: rgba(232, 98, 42, 0.45);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 98, 42, 0.14);
+    .contact-showcase-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 98, 42, 0.75), transparent);
+      pointer-events: none;
     }
 
-    .form-group {
-      margin-bottom: 1.5rem;
+    .contact-showcase-card:hover {
+      border-color: rgba(232, 98, 42, 0.42);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(232, 98, 42, 0.12);
     }
 
-    .form-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 500;
+    .contact-showcase-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      font-family: var(--font-mono);
+    }
+
+    .contact-showcase-heading {
+      font-size: clamp(2.15rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-showcase-subtitle {
+      font-size: 0.98rem;
       color: var(--text-secondary);
-      margin-bottom: 0.5rem;
+      max-width: 540px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
     }
 
-    .form-input,
-    .form-textarea {
-      width: 100%;
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1.15rem;
+    .contact-email-pill-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(10, 10, 10, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.45rem 0.45rem 0.45rem 1.35rem;
+      margin-bottom: 2.5rem;
+      max-width: 100%;
+    }
+
+    .contact-email-address {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 500;
       color: var(--text-primary);
-      font-size: 0.95rem;
-      transition: var(--transition);
+      letter-spacing: -0.01em;
+      margin-right: 0.35rem;
+      white-space: nowrap;
     }
 
-    .form-input:hover:not(:focus),
-    .form-textarea:hover:not(:focus) {
-      border-color: rgba(232, 98, 42, 0.28);
-    }
-
-    .form-input:focus,
-    .form-textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(232, 98, 42, 0.2);
-      background: var(--surface-elevated);
-    }
-
-    .form-input::placeholder,
-    .form-textarea::placeholder {
-      color: var(--text-muted);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 130px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 0.9rem;
-      border-radius: var(--radius-md);
-      border: none;
+    .contact-copy-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
       transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .contact-copy-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(232, 98, 42, 0.1);
+    }
+
+    .contact-email-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(232, 98, 42, 0.3);
+      white-space: nowrap;
+    }
+
+    .contact-email-cta-btn:hover,
+    .contact-email-cta-btn:focus-visible {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(232, 98, 42, 0.45);
+    }
+
+    .contact-showcase-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 0 0 2rem;
+    }
+
+    .contact-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      text-align: left;
+    }
+
+    .contact-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.35rem 1.25rem;
+      text-decoration: none;
+      transition: var(--transition);
+      min-width: 0;
+    }
+
+    .contact-strip-item:first-child {
+      padding-left: 0.25rem;
+    }
+
+    .contact-strip-item:last-child {
+      padding-right: 0.25rem;
+    }
+
+    .contact-strip-item + .contact-strip-item {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-strip-icon {
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      flex-shrink: 0;
     }
 
-    .btn-submit:hover,
-    .btn-submit:focus-visible {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px var(--accent-glow);
+    .contact-strip-meta {
+      min-width: 0;
     }
 
-    .spinner {
-      animation: spin 0.9s linear infinite;
+    .contact-strip-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.18rem;
     }
 
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .form-feedback {
-      margin-top: 1rem;
-      padding: 0.85rem;
-      border-radius: var(--radius-md);
+    .contact-strip-value {
       font-size: 0.9rem;
-      display: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
     }
 
-    .form-feedback.success {
-      display: block;
-      background: rgba(34, 197, 94, 0.1);
+    a.contact-strip-item:hover .contact-strip-value {
+      color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .contact-showcase-card {
+        padding: 2.5rem 1.75rem 2rem;
+      }
+
+      .contact-strip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .contact-strip-item,
+      .contact-strip-item:first-child,
+      .contact-strip-item:last-child {
+        padding: 0.35rem 0;
+      }
+
+      .contact-strip-item + .contact-strip-item {
+        border-left: none;
+      }
+    }
       border: 1px solid rgba(34, 197, 94, 0.3);
       color: #4ade80;
     }
@@ -7534,30 +7658,37 @@
         box-sizing: border-box;
       }
 
-      /* Contact on 375px */
-      .contact-grid {
-        gap: 1.75rem;
+      /* Contact on <= 480px */
+      .contact-showcase-card {
+        padding: 2rem 1.15rem 1.5rem;
       }
 
-      .contact-card-item {
-        padding: 1rem;
-        gap: 0.75rem;
+      .contact-email-pill-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 16px;
+        padding: 0.85rem;
+        gap: 0.6rem;
+        width: 100%;
       }
 
-      .contact-detail-value {
+      .contact-email-address {
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
         font-size: 0.88rem;
-        word-break: break-all;
       }
 
-      .contact-form-card {
-        padding: 1.25rem 1.1rem;
+      .contact-copy-pill-btn,
+      .contact-email-cta-btn {
+        flex: 1 1 auto;
+        justify-content: center;
       }
 
-      .contact-form-card .form-group input,
-      .contact-form-card .form-group textarea {
-        font-size: 16px !important;
-        /* Prevents auto-zoom in mobile Safari on iOS */
-        padding: 0.75rem 0.85rem;
+      .contact-strip-grid {
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
       }
     }
 
@@ -10266,121 +10397,90 @@
     <!-- CONTACT SECTION -->
     <section id="contact" aria-labelledby="contactHeading">
       <div class="container">
-        <div class="fade-up contact-header-block">
-          <div class="contact-eyebrow">
+        <div class="contact-showcase-card fade-up">
+          <div class="contact-showcase-eyebrow">
             <span class="contact-dot" aria-hidden="true"></span>
             <span>GET IN TOUCH</span>
           </div>
-          <h2 class="contact-heading" id="contactHeading">Let's work</h2>
-        </div>
+          <h2 class="contact-showcase-heading" id="contactHeading">Let's work together.</h2>
+          <p class="contact-showcase-subtitle">
+            No forms, no delays — reach out directly via email, LinkedIn, or GitHub.
+          </p>
 
-        <div class="contact-grid">
-          <!-- Contact Info -->
-          <div class="contact-info-panel fade-up">
-            <div class="contact-card-item">
-              <div class="contact-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <div>
-                <div class="contact-detail-title">Email Directly</div>
-                <a href="mailto:sndp5432@gmail.com" class="contact-detail-value">sndp5432@gmail.com</a>
-                <br>
-                <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address to clipboard">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copyEmailText">Copy Email</span>
-                </button>
-              </div>
-            </div>
+          <div class="contact-email-pill-bar">
+            <span class="contact-email-address">sndp5432@gmail.com</span>
+            <button type="button" class="contact-copy-pill-btn" id="copyEmailBtn" aria-label="Copy email address to clipboard">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyEmailText">Copy</span>
+            </button>
+            <a href="mailto:sndp5432@gmail.com?subject=Portfolio%20Inquiry" class="contact-email-cta-btn">
+              <span>Email Me</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
 
-            <div class="contact-card-item">
-              <div class="contact-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="contact-detail-title">Location</div>
-                <div class="contact-detail-value">New Delhi – 110033, India</div>
-              </div>
-            </div>
+          <hr class="contact-showcase-divider">
 
-            <div class="contact-card-item">
-              <div class="contact-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="contact-strip-grid">
+            <a href="https://www.linkedin.com/in/sandeep601" target="_blank" rel="noopener noreferrer" class="contact-strip-item">
+              <span class="contact-strip-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                   <rect x="2" y="9" width="4" height="12"></rect>
                   <circle cx="4" cy="4" r="2"></circle>
                 </svg>
+              </span>
+              <div class="contact-strip-meta">
+                <div class="contact-strip-label">LinkedIn</div>
+                <div class="contact-strip-value">sandeep601 ↗</div>
               </div>
-              <div>
-                <div class="contact-detail-title">LinkedIn</div>
-                <a href="https://www.linkedin.com/in/sandeep601" target="_blank" rel="noopener noreferrer"
-                  class="contact-detail-value">
-                  linkedin.com/in/sandeep601 ↗
-                </a>
+            </a>
+
+            <a href="https://github.com/Sandeep600-ai" target="_blank" rel="noopener noreferrer" class="contact-strip-item">
+              <span class="contact-strip-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </span>
+              <div class="contact-strip-meta">
+                <div class="contact-strip-label">GitHub</div>
+                <div class="contact-strip-value">Sandeep600-ai ↗</div>
+              </div>
+            </a>
+
+            <div class="contact-strip-item">
+              <span class="contact-strip-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="contact-strip-meta">
+                <div class="contact-strip-label">Location</div>
+                <div class="contact-strip-value">New Delhi, India</div>
               </div>
             </div>
 
-            <div class="contact-card-item">
-              <div class="contact-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                  </path>
+            <div class="contact-strip-item">
+              <span class="contact-strip-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
-              </div>
-              <div>
-                <div class="contact-detail-title">GitHub</div>
-                <a href="https://github.com/Sandeep600-ai" target="_blank" rel="noopener noreferrer"
-                  class="contact-detail-value">
-                  github.com/Sandeep600-ai ↗
-                </a>
+              </span>
+              <div class="contact-strip-meta">
+                <div class="contact-strip-label">Response</div>
+                <div class="contact-strip-value">Within 24 hours</div>
               </div>
             </div>
-          </div>
-
-          <!-- Contact Form -->
-          <div class="contact-form-card fade-up">
-            <form id="contactForm" novalidate>
-              <div class="form-group">
-                <label for="name" class="form-label">Your Name</label>
-                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alex Morgan" required>
-              </div>
-
-              <div class="form-group">
-                <label for="email" class="form-label">Email Address</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="alex@company.com" required>
-              </div>
-
-              <div class="form-group">
-                <label for="message" class="form-label">Project Details or Inquiry</label>
-                <textarea id="message" name="message" class="form-textarea"
-                  placeholder="Tell me about your project, idea, or role..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn-submit" id="submitBtn">
-                <span>Send Message</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-
-              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
-            </form>
           </div>
         </div>
       </div>
@@ -10758,79 +10858,17 @@
           const email = 'sndp5432@gmail.com';
           try {
             await navigator.clipboard.writeText(email);
-            copyEmailText.textContent = 'Copied to Clipboard!';
+            copyEmailText.textContent = 'Copied!';
             copyEmailBtn.style.borderColor = 'var(--accent)';
             copyEmailBtn.style.color = 'var(--accent)';
             setTimeout(() => {
-              copyEmailText.textContent = 'Copy Email';
+              copyEmailText.textContent = 'Copy';
               copyEmailBtn.style.borderColor = '';
               copyEmailBtn.style.color = '';
-            }, 2500);
+            }, 2200);
           } catch (err) {
             window.location.href = `mailto:${email}`;
           }
-        });
-      }
-
-      // 6. Contact Form Submission Handling
-      const contactForm = document.getElementById('contactForm');
-      const formFeedback = document.getElementById('formFeedback');
-      const submitBtn = document.getElementById('submitBtn');
-
-      if (contactForm && formFeedback) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-
-          const name = document.getElementById('name').value.trim();
-          const email = document.getElementById('email').value.trim();
-          const message = document.getElementById('message').value.trim();
-
-          if (!name || !email || !message) {
-            formFeedback.textContent = 'Please fill in all fields before sending.';
-            formFeedback.className = 'form-feedback';
-            formFeedback.style.display = 'block';
-            formFeedback.style.color = '#ef4444';
-            formFeedback.style.border = '1px solid rgba(239, 68, 68, 0.3)';
-            formFeedback.style.background = 'rgba(239, 68, 68, 0.1)';
-            return;
-          }
-
-          // Disable button during feedback
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = `
-            <span>Sending...</span>
-            <svg class="spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
-          `;
-
-          // Simulate delivery and open mailto fallback
-          setTimeout(() => {
-            formFeedback.innerHTML = `
-              <strong>Thank you, ${escapeHtml(name)}!</strong><br>
-              Your message has been received. Preparing your email client now...
-            `;
-            formFeedback.className = 'form-feedback success';
-            formFeedback.style.display = 'block';
-
-            // Launch mail client with pre-filled content
-            const subject = encodeURIComponent(`AI Project Inquiry from ${name}`);
-            const body = encodeURIComponent(`Hi Sandeep,\n\n${message}\n\nFrom: ${name} (${email})`);
-            window.location.href = `mailto:sndp5432@gmail.com?subject=${subject}&body=${body}`;
-
-            contactForm.reset();
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `
-              <span>Message Prepared</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            `;
-
-            setTimeout(() => {
-              submitBtn.innerHTML = `
-                <span>Send Message</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-              `;
-            }, 4000);
-
-          }, 600);
         });
       }
 
